@@ -74,6 +74,18 @@ enum SelfTest {
                 await shot("wykres2.png")
             }
             if mode == "debug" { try? JSONSerialization.data(withJSONObject: r, options: [.prettyPrinted, .sortedKeys]).write(to: out.appendingPathComponent("wynik.json")); await sleep(25); NSApp.terminate(nil); return }
+            if mode == "shots" {      // zdjęcia do README, bez konta
+                for (q, l) in [("BINANCE%3ABTCUSDT", 1), ("BINANCE%3ABTCUSDT&interval=60", 1), ("NASDAQ%3AAAPL", 0), ("FX%3AEURUSD", 0)] {
+                    s.newTab(); let p = s.current!; p.link = l
+                    p.open(URL(string: "https://pl.tradingview.com/chart/?symbol=" + q)!)
+                    _ = await until(12) { p.ready && p.logo != nil }
+                }
+                for p in s.pages {     // baner cookies zasłania wykres: w profilu testowym klikamy odmowę
+                    _ = await js("[...document.querySelectorAll('button')].find(b=>/^(Nie zezwalaj|Don.t allow)$/.test(b.innerText.trim()))?.click();return 1", p)
+                }
+                s.strip.tabs.forEach { $0.update() }
+                for i in [0, 2, 3] { s.select(s.pages[i]); await sleep(5); await shot("zdjecie\(i).png") }
+            }
             if mode == "hold" {
                 s.newTab(); await sleep(12); s.pages.first!.link = 1; s.pages.last!.link = 1; s.strip.tabs.forEach { $0.update() }; s.select(first); await sleep(1); await shot("karty.png")
                 try? "ok".write(to: out.appendingPathComponent("gotowe"), atomically: true, encoding: .utf8)
