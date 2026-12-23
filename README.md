@@ -2,7 +2,7 @@
 
 A small open source macOS app that shows tradingview.com in its own window: tabs with live prices, dark look, system notifications for alerts. Written in Swift, no dependencies. The interface is in Polish.
 
-**[Download the installer (.dmg)](https://github.com/jsenko24/tradingview-mac-free-app/releases/latest)** for Apple silicon and Intel, macOS 14 or later. The app is not notarized by Apple, so on first launch macOS blocks it. If you trust it, allow it in System Settings > Privacy & Security > Open Anyway.
+**[Download the installer (.dmg)](https://github.com/jsenko24/tradingview-mac-free-app/raw/main/download/TradingView-Mac-Free-App.dmg)** for Apple silicon and Intel, macOS 14 or later. The app is not notarized by Apple, so on first launch macOS blocks it. If you trust it, allow it in System Settings > Privacy & Security > Open Anyway.
 
 > **Unofficial project.** Not affiliated with, endorsed by or sponsored by TradingView, Inc. "TradingView" is a trademark of its owner. The app only displays the public website, and you sign in with your own account. TradingView's own free app is at [tradingview.com/desktop](https://www.tradingview.com/desktop/).
 
@@ -17,7 +17,7 @@ Nieoficjalna aplikacja na Maca, która pokazuje stronę TradingView we własnym 
 
 ### Instalacja
 
-1. Pobierz plik `.dmg` z [ostatniego wydania](https://github.com/jsenko24/tradingview-mac-free-app/releases/latest). Jeden plik działa na Macach z procesorem Apple i Intel. Potrzebny jest macOS 14 lub nowszy.
+1. [Pobierz instalator (.dmg)](https://github.com/jsenko24/tradingview-mac-free-app/raw/main/download/TradingView-Mac-Free-App.dmg). Jeden plik działa na Macach z procesorem Apple i Intel. Potrzebny jest macOS 14 lub nowszy.
 2. Otwórz go i przeciągnij aplikację do folderu Applications (Programy).
 3. Uruchom aplikację. macOS ją zablokuje, bo nie jest podpisana płatnym certyfikatem Apple.
 4. Jeśli ufasz temu kodowi, otwórz Ustawienia systemowe > Prywatność i ochrona, przewiń w dół i kliknij „Otwórz mimo to”. Robi się to raz.
@@ -73,7 +73,8 @@ Test `long` trwa ponad 5 minut i sprawdza odświeżanie cen przy zamkniętym okn
 | `src/Notifier.swift` | powiadomienia |
 | `src/bridge.js` | łączy stronę z aplikacją |
 | `src/SelfTest.swift` | testy |
-| `package.sh`, `installer/` | instalator DMG |
+| `package.sh`, `installer/` | tworzenie instalatora DMG |
+| `download/` | gotowy instalator i jego suma kontrolna |
 
 ## License
 
