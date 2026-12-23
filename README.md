@@ -2,6 +2,8 @@
 
 A small open source macOS app that shows tradingview.com in its own window: tabs with live prices, dark look, system notifications for alerts. Written in Swift, no dependencies. The interface is in Polish.
 
+**[Download the installer (.dmg)](https://github.com/jsenko24/tradingview-mac-free-app/releases/latest)** for Apple silicon and Intel, macOS 14 or later. The app is not notarized by Apple, so on first launch macOS blocks it. If you trust it, allow it in System Settings > Privacy & Security > Open Anyway.
+
 > **Unofficial project.** Not affiliated with, endorsed by or sponsored by TradingView, Inc. "TradingView" is a trademark of its owner. The app only displays the public website, and you sign in with your own account. TradingView's own free app is at [tradingview.com/desktop](https://www.tradingview.com/desktop/).
 
 ## Po polsku
@@ -15,7 +17,16 @@ Nieoficjalna aplikacja na Maca, która pokazuje stronę TradingView we własnym 
 
 ### Instalacja
 
-Potrzebujesz macOS 14 lub nowszego i narzędzi Apple (`xcode-select --install`).
+1. Pobierz plik `.dmg` z [ostatniego wydania](https://github.com/jsenko24/tradingview-mac-free-app/releases/latest). Jeden plik działa na Macach z procesorem Apple i Intel. Potrzebny jest macOS 14 lub nowszy.
+2. Otwórz go i przeciągnij aplikację do folderu Applications (Programy).
+3. Uruchom aplikację. macOS ją zablokuje, bo nie jest podpisana płatnym certyfikatem Apple.
+4. Jeśli ufasz temu kodowi, otwórz Ustawienia systemowe > Prywatność i ochrona, przewiń w dół i kliknij „Otwórz mimo to”. Robi się to raz.
+
+Zezwól na powiadomienia, a potem sprawdź je: „…” > „Wyślij testowe powiadomienie”.
+
+### Budowanie ze źródeł
+
+Potrzebujesz narzędzi Apple (`xcode-select --install`).
 
 ```sh
 git clone https://github.com/jsenko24/tradingview-mac-free-app.git
@@ -24,7 +35,7 @@ cd tradingview-mac-free-app
 cp -R "build/TradingView Mac Free App.app" /Applications/
 ```
 
-Przy pierwszym uruchomieniu zezwól na powiadomienia. Potem sprawdź je: „…” > „Wyślij testowe powiadomienie”.
+Instalator DMG na oba procesory: `./package.sh 1.0.0` (pobiera narzędzie `dmgbuild`, potrzebny Python 3).
 
 ### Własne ustawienia
 
@@ -50,7 +61,7 @@ Test `long` trwa ponad 5 minut i sprawdza odświeżanie cen przy zamkniętym okn
 
 - Alerty sprawdzono na symulowanych wiadomościach, nie na prawdziwym alercie z zalogowanego konta.
 - Aplikacja korzysta z wewnętrznych elementów strony, więc zmiana po stronie TradingView może coś zepsuć.
-- Przetestowano na Macu z procesorem Apple. Na Macu z procesorem Intel nie sprawdzano.
+- Wersję Intel sprawdzono na Macu z procesorem Apple przez Rosettę, nie na prawdziwym Macu z Intelem.
 
 ## Pliki
 
@@ -62,6 +73,7 @@ Test `long` trwa ponad 5 minut i sprawdza odświeżanie cen przy zamkniętym okn
 | `src/Notifier.swift` | powiadomienia |
 | `src/bridge.js` | łączy stronę z aplikacją |
 | `src/SelfTest.swift` | testy |
+| `package.sh`, `installer/` | instalator DMG |
 
 ## License
 

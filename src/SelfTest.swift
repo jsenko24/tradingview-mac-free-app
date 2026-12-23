@@ -31,6 +31,11 @@ enum SelfTest {
             s.window?.level = .floating; s.window?.alphaValue = 0.02; s.window?.ignoresMouseEvents = true
             s.window?.orderFrontRegardless()
             r["login.isLogin"] = s.isLogin
+            #if arch(x86_64)
+            r["arch"] = "x86_64"
+            #else
+            r["arch"] = "arm64"
+            #endif
             r["name"] = appName; r["home"] = homeURL.absoluteString; r["loginURL"] = loginURL.absoluteString
             r["login.splashGone"] = await until(20) { s.splash == nil }
             r["login.url"] = s.current?.web.url?.absoluteString

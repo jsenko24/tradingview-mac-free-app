@@ -1,0 +1,11 @@
+app = "build/TradingView Mac Free App.app"
+files = [app]
+symlinks = {"Applications": "/Applications"}
+icon = "build/AppIcon.icns"
+background = "build/bg.tiff"
+window_rect = ((240, 200), (640, 400))
+default_view = "icon-view"
+icon_size = 112
+text_size = 13
+icon_locations = {"TradingView Mac Free App.app": (165, 185), "Applications": (475, 185)}
+format = "UDZO"
